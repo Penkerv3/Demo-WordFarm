@@ -1,0 +1,16 @@
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\bin\Debug\net10.0\WordFarm.Application.deps.json
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\bin\Debug\net10.0\WordFarm.Application.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\bin\Debug\net10.0\WordFarm.Application.pdb
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\bin\Debug\net10.0\WordFarm.Domain.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\bin\Debug\net10.0\WordFarm.Domain.pdb
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.csproj.AssemblyReference.cache
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.AssemblyInfoInputs.cache
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.AssemblyInfo.cs
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.csproj.CoreCompileInputs.cache
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.sourcelink.json
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.72FD367C.Up2Date
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\refint\WordFarm.Application.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\WordFarm.Application.pdb
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Application\obj\Debug\net10.0\ref\WordFarm.Application.dll

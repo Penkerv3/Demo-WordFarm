@@ -1,0 +1,813 @@
+/* ============================================================================
+   [MÔN 1: FRONT-END IN4529 Chương 2] FILE 4/5: components.css
+   100% UI PIXEL ART: Khung gỗ kem Stardew, Nút pixel nổi, Cuộn giấy, Sổ Cuốn Sách
+   có Tab/Bookmark rìa sách PHÁT SÁNG khi chọn, Popup học từ vựng mềm mại!
+   ============================================================================ */
+
+/* Khung Pixel Chuẩn Stardew Valley (dùng chung cho Auth, Shop, Loadout, Summary) */
+.pixel-panel {
+  background: var(--parchment-bg);
+  border: 0.25rem solid var(--wood-dark);
+  box-shadow:
+    inset 0 0 0 0.2rem var(--wood-light),
+    inset 0 0 0 0.35rem #fff5df,
+    0 0.45rem 0 rgba(25, 13, 6, 0.55);
+  color: var(--ink-dark);
+  position: relative;
+}
+
+/* Nút bấm 100% Pixel Art (nhún xuống khi bấm, KHÔNG bo tròn web mềm) */
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  font-family: var(--font-pixel-title);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fffdf5;
+  background: #48a842;
+  border: 0.2rem solid var(--wood-dark);
+  box-shadow: inset 0 -0.2rem 0 rgba(0, 0, 0, 0.28), inset 0 0.15rem 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.08s steps(2), filter 0.1s;
+}
+.px-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-0.08rem); }
+.px-btn:active:not(:disabled) { transform: translateY(0.12rem); box-shadow: inset 0 0.15rem 0 rgba(0,0,0,0.35); }
+.px-btn:disabled { opacity: 0.48; filter: grayscale(0.6); cursor: not-allowed; }
+.px-btn--gold   { background: #e09624; color: #2b1608; }
+.px-btn--blue   { background: #2d88d8; }
+.px-btn--red    { background: #d64242; }
+.px-btn--wood   { background: #a86b3a; }
+.px-btn--sm     { padding: 0.25rem 0.55rem; font-size: 0.72rem; }
+
+/* Ô nhập liệu 100% Pixel (dùng cho Đăng ký / Đăng nhập & Câu đố bắt sâu) */
+.px-input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-pixel-body);
+  font-size: 1.25rem;
+  background: #fff7e6;
+  color: var(--ink-dark);
+  border: 0.2rem solid var(--wood-dark);
+  box-shadow: inset 0 0.18rem 0 rgba(75, 45, 24, 0.2);
+  outline: none;
+}
+.px-input:focus { border-color: #d97706; background: #ffffff; }
+
+/* Lớp phủ Modal căn giữa tuyệt đối — không bao giờ sinh scrollbar */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 10, 6, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 0.8rem;
+  animation: softFadeIn 0.22s ease-out;
+}
+
+@keyframes softFadeIn {
+  from { opacity: 0; transform: translateY(0.35rem) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ====== FARM HUD (Góc trên trái + Góc trên phải + Hotbar dưới giữa) ====== */
+.farm-hud-top-left {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.8rem;
+  z-index: 20;
+}
+
+.farm-hud-top-right {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 20;
+}
+
+.farm-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.3rem;
+  height: 3.3rem;
+  background: var(--parchment-bg);
+  border: 0.2rem solid var(--wood-dark);
+  box-shadow: inset 0 0 0 0.15rem var(--wood-light), 0 0.25rem 0 rgba(0,0,0,0.45);
+  font-family: var(--font-pixel-title);
+  font-size: 0.62rem;
+  color: var(--ink-dark);
+  transition: transform 0.1s;
+}
+.farm-icon-btn:hover { transform: translateY(-0.1rem); background: #fff4d8; }
+
+.farm-hotbar-wrap {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24rem;
+  z-index: 20;
+}
+.hotbar-caption {
+  background: rgba(44, 24, 12, 0.88);
+  color: #fff3cf;
+  border: 0.14rem solid #d9a44b;
+  padding: 0.14rem 0.65rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.farm-hotbar {
+  display: flex;
+  gap: 0.34rem;
+  padding: 0.38rem 0.48rem;
+}
+
+.hotbar-slot {
+  position: relative;
+  width: 3.55rem;
+  height: 3.55rem;
+  background: #dec08e;
+  border: 0.2rem solid var(--wood-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s;
+}
+.hotbar-slot.active {
+  border-color: #d93829;
+  background: #fff2c4;
+  box-shadow: 0 0 0 0.15rem #ffd54f;
+  transform: translateY(-0.18rem);
+}
+.hotbar-key {
+  position: absolute;
+  top: 0.08rem;
+  left: 0.2rem;
+  font-family: var(--font-pixel-title);
+  font-size: 0.56rem;
+  color: var(--ink-dark);
+}
+.hotbar-qty {
+  position: absolute;
+  bottom: 0.06rem;
+  right: 0.18rem;
+  font-family: var(--font-pixel-title);
+  font-size: 0.62rem;
+  color: #2c1607;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+/* Nhãn màu nhỏ góc trên-phải ô đồ phân biệt ngay HẠT / QUẢ / TRỒNG / ITEM */
+.slot-mini-tag {
+  position: absolute;
+  top: 0.06rem;
+  right: 0.08rem;
+  font-family: var(--font-pixel-title);
+  font-size: 0.44rem;
+  padding: 0.04rem 0.18rem;
+  border: 0.08rem solid #2c1607;
+  color: #fff;
+  line-height: 1.05;
+}
+.slot-mini-tag--seed   { background: #2d8a3e; }
+.slot-mini-tag--crop   { background: #c96a14; }
+.slot-mini-tag--combat { background: #6b3fa0; }
+.slot-mini-tag--tool   { background: #5a4636; }
+
+/* Lưới 16 ô Rương Gỗ (4x4) & nút ô rương */
+.chest-grid-16 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.36rem;
+  flex: 1;
+}
+.chest-slot-btn {
+  position: relative;
+  height: 3.9rem;
+  background: #d8b885;
+  border: 0.16rem solid #6e4522;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s, background 0.1s;
+}
+.chest-slot-btn.has-item { background: #f8e7c3; }
+.chest-slot-btn.has-item:hover:not(:disabled) { background: #fff4ce; border-color: #d97706; transform: translateY(-0.08rem); }
+.chest-slot-btn.locked-tool { background: #ccb084; opacity: 0.78; cursor: not-allowed; }
+.chest-slot-btn.picked {
+  background: #fff1a6 !important;
+  border: 0.22rem solid #d93829 !important;
+  box-shadow: 0 0 0 0.14rem #ffd54f;
+  transform: scale(1.04);
+  z-index: 2;
+}
+.drop-target {
+  background: #e6f7dc !important;
+  border-color: #20803a !important;
+}
+.drop-target:hover:not(:disabled) {
+  background: #ccf0bc !important;
+  transform: translateY(-0.08rem);
+}
+
+/* ====== POPUP HỌC TỪ VỰNG MỀM MẠI KHI TRỒNG CÂY / THU HOẠCH / BẮT SÂU ====== */
+.farm-vocab-toast {
+  position: absolute;
+  bottom: 6.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(34rem, 90vw);
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  z-index: 40;
+  animation: gentleFloatUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes gentleFloatUp {
+  from { opacity: 0; transform: translate(-50%, 0.9rem); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ====== SỔ BÁCH KHOA PIXEL GRIMOIRE (COLLECTION BOOK — TRÁI LƯỚI CHỌN | PHẢI CHI TIẾT!) ====== */
+.grimoire-backdrop {
+  background: rgba(15, 11, 14, 0.78);
+}
+
+.grimoire-shell {
+  width: min(66rem, 96vw);
+  height: min(41rem, 94vh);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.grimoire-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 0 0.25rem;
+}
+
+.grimoire-back-btn {
+  padding: 0.42rem 0.9rem;
+  background: #4e4a5e;
+  color: #f4eedb;
+  border: 0.2rem solid #241e2c;
+  box-shadow: inset 0 0.14rem 0 rgba(255,255,255,0.22), inset 0 -0.18rem 0 rgba(0,0,0,0.35);
+  font-family: var(--font-pixel-title);
+  font-size: 0.74rem;
+}
+.grimoire-back-btn:hover { filter: brightness(1.14); }
+
+.grimoire-main-title {
+  font-family: var(--font-pixel-title);
+  font-size: 1.25rem;
+  color: #e6e4f2;
+  letter-spacing: 0.08rem;
+  text-shadow: 0 0.22rem 0 #1e1726, 0.14rem 0 0 #1e1726, -0.14rem 0 0 #1e1726;
+}
+
+.grimoire-book-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Bìa da nâu cổ điển bao quanh cuốn sách mở */
+.grimoire-leather-cover {
+  flex: 1;
+  min-width: 0;
+  background: #634939;
+  border: 0.28rem solid #261812;
+  padding: 0.35rem 0.45rem 0.5rem 0.75rem;
+  box-shadow: inset 0 0 0 0.18rem #83624d, 0 0.55rem 0 rgba(0, 0, 0, 0.6);
+  display: flex;
+}
+
+/* 2 Trang giấy da kem đối xứng có gáy sách đổ bóng giữa */
+.grimoire-pages {
+  flex: 1;
+  min-width: 0;
+  background: #e6dcba;
+  border: 0.22rem solid #4b3828;
+  box-shadow: inset 0 0 0 0.2rem #d5c69d;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+.grimoire-pages::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 1.4rem;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(84,60,38,0), rgba(84,60,38,0.22) 32%, rgba(56,38,22,0.52) 50%, rgba(84,60,38,0.22) 68%, rgba(84,60,38,0));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.grimoire-page {
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: #362516;
+}
+
+.grimoire-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 0.16rem solid #b9a47a;
+  flex-shrink: 0;
+}
+.grimoire-subbar-title {
+  font-family: var(--font-pixel-title);
+  font-size: 0.82rem;
+  color: #3d2817;
+}
+
+/* Lưới ô vuông chọn Nhân vật / Quái / Vật phẩm / Hiệu ứng bên TRANG TRÁI */
+.grimoire-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.grimoire-grid--3x2 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.grimoire-grid--3x3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.grimoire-grid--4x3 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); }
+
+.grimoire-cell {
+  position: relative;
+  background: #ede4c5;
+  border: 0.16rem solid #c2b086;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  min-height: 0;
+  overflow: hidden;
+  transition: transform 0.08s, background 0.1s;
+}
+.grimoire-cell:hover { background: #f6eed4; }
+.grimoire-cell--locked { background: #dfd3af; border-style: dashed; }
+
+/* Khung chọn góc cổ điển pixel nổi bật (giống ô Pirate King trong ảnh mẫu!) */
+.grimoire-cell.selected {
+  background: #fbf4db;
+  border: 0.22rem solid #523b26;
+  box-shadow:
+    inset 0 0 0 0.16rem #e6dcba,
+    inset 0 0 0 0.28rem #7c5c3c,
+    0 0 0 0.12rem #fff3c2;
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+.grimoire-cell-name {
+  font-family: var(--font-pixel-title);
+  font-size: 0.6rem;
+  color: #3a2616;
+  text-align: center;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grimoire-cell-tag {
+  position: absolute;
+  top: 0.16rem;
+  left: 0.16rem;
+  background: #3d913b;
+  color: #fff;
+  border: 0.1rem solid #261812;
+  font-family: var(--font-pixel-title);
+  font-size: 0.5rem;
+  padding: 0.06rem 0.22rem;
+}
+.grimoire-cell-tag--boss { background: #c92a2a; }
+.grimoire-cell-tier {
+  position: absolute;
+  top: 0.14rem;
+  left: 0.14rem;
+  font-size: 0.52rem !important;
+  padding: 0.04rem 0.22rem !important;
+}
+
+/* Thanh phân trang mũi tên cổ điển đáy trang trái */
+.grimoire-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding-top: 0.25rem;
+  flex-shrink: 0;
+}
+.grimoire-arrow-btn {
+  width: 2.8rem;
+  height: 1.9rem;
+  background: #bfa67a;
+  color: #362415;
+  border: 0.16rem solid #5b432b;
+  font-family: var(--font-pixel-title);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.grimoire-arrow-btn:hover:not(:disabled) { background: #d4bc90; }
+.grimoire-arrow-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ====== TRANG PHẢI: BẢNG THÔNG TIN CHI TIẾT (NHÂN VẬT / QUÁI / ITEM / HIỆU ỨNG) ====== */
+.grimoire-detail-page {
+  gap: 0.65rem;
+}
+.grimoire-name-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+.grimoire-name-banner {
+  flex: 1;
+  background: #efe6c8;
+  border: 0.18rem solid #8c7350;
+  padding: 0.45rem 0.7rem;
+  text-align: center;
+  font-family: var(--font-pixel-title);
+  font-size: 0.92rem;
+  color: #2f1b0d;
+  box-shadow: inset 0 0 0 0.12rem #d9ca9e;
+}
+.grimoire-skill-badge-box {
+  width: 3.1rem;
+  height: 3.1rem;
+  background: #d8c89c;
+  border: 0.18rem solid #5b432b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.grimoire-profile-top {
+  display: flex;
+  gap: 0.85rem;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+.grimoire-portrait-box {
+  width: 7.2rem;
+  height: 7.2rem;
+  background: #efe6c8;
+  border: 0.2rem solid #8c7350;
+  box-shadow: inset 0 0 0 0.15rem #d5c59b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.grimoire-portrait-box--dark {
+  background: #271a13;
+  border-color: #5b432b;
+  box-shadow: inset 0 0 0 0.15rem #422d20;
+}
+
+.grimoire-stats-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.grimoire-rank-line {
+  font-family: var(--font-pixel-title);
+  font-size: 0.74rem;
+  color: #8f5616;
+}
+.grimoire-type-line {
+  font-size: 0.98rem;
+  color: #523b24;
+  border-bottom: 0.12rem dashed #b9a47a;
+  padding-bottom: 0.2rem;
+}
+.grimoire-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.38rem;
+}
+.grimoire-stat-item {
+  background: #efe6c8;
+  border: 0.12rem solid #b9a47a;
+  padding: 0.25rem 0.42rem;
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.grimoire-stat-pill {
+  background: #efe6c8;
+  border: 0.12rem solid #b9a47a;
+  padding: 0.24rem 0.42rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+/* Hộp Kỹ năng / Mô tả lớn ở nửa dưới trang phải (chia đều kín trang!) */
+.grimoire-skill-panel {
+  flex: 1;
+  min-height: 0;
+  background: #efe6c8;
+  border: 0.18rem solid #8c7350;
+  box-shadow: inset 0 0 0 0.12rem #d9ca9e;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+.grimoire-skill-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 0.14rem dashed #b9a47a;
+}
+.grimoire-mini-icon-box {
+  width: 2.9rem;
+  height: 2.9rem;
+  background: #d8c89c;
+  border: 0.16rem solid #5b432b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.grimoire-skill-desc {
+  font-size: 1.08rem;
+  line-height: 1.38;
+  color: #2f1b0d;
+}
+.grimoire-skill-tip {
+  font-size: 1.02rem;
+  line-height: 1.32;
+  color: #5a3c1d;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  border-top: 0.12rem dashed #c4b086;
+}
+.grimoire-detail-footer {
+  flex-shrink: 0;
+}
+
+/* Hàng Từ Vựng dùng chung cho tab 100 Từ & Cài Đặt (chia đều 100% chiều cao!) */
+.book-fill-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+.grimoire-vocab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.38rem 0.6rem;
+  background: #f1e8cb;
+  border: 0.15rem solid #a99268;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* DẢI TAB ICON GIẤY DA RÌA PHẢI CUỐN SÁCH (ĐANG CHỌN LIỀN MÀU TRANG SÁCH & THÒ RA!) */
+.grimoire-right-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.9rem 0;
+  margin-left: -0.26rem;
+  z-index: 5;
+}
+.grimoire-tab {
+  width: 5.8rem;
+  padding: 0.48rem 0.4rem 0.48rem 0.55rem;
+  background: #b5a07a;
+  border: 0.22rem solid #261812;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: #3d2817;
+  box-shadow: inset 0 -0.18rem 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.grimoire-tab:hover { background: #cdb890; transform: translateX(0.18rem); }
+.grimoire-tab.active {
+  background: #e6dcba; /* Liền mạch màu trang giấy kem đang mở! */
+  color: #241307;
+  transform: translateX(0.45rem);
+  box-shadow: 0.28rem 0 0.7rem rgba(255, 226, 122, 0.7), inset -0.15rem 0 0 #fff4cf;
+}
+.grimoire-tab-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: contain;
+}
+.grimoire-tab-label {
+  font-family: var(--font-pixel-title);
+  font-size: 0.54rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* ====== KHUNG POPUP CUỘN GIẤY TỐI PIXEL (scroll_frame_dark.png — CHỮ PIXEL MÀU GỌN BÊN TRONG!) ====== */
+.scroll-popup {
+  position: relative;
+  width: min(30rem, 92vw);
+  min-height: 24.5rem;
+  background: url('/assets/UI/scroll_frame_dark.png') center / 100% 100% no-repeat;
+  padding: 4.5rem 5.4rem 4.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  image-rendering: pixelated;
+  color: #fff6df;
+}
+.scroll-title {
+  font-family: var(--font-pixel-title);
+  font-size: 0.8rem;
+  color: #ffe066;
+  text-shadow: 2px 2px 0 #160c07;
+  line-height: 1.3;
+}
+.scroll-text {
+  font-family: var(--font-pixel-body);
+  font-size: 0.96rem;
+  line-height: 1.35;
+  color: #fff6df;
+  text-shadow: 1px 1px 0 #160c07;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* ====== TÚI ĐỒ CHIẾN ĐẤU [I] BUNG RA TỪ 1 NÚT GỌN ====== */
+.bag-popover {
+  position: absolute;
+  bottom: 11.4rem;
+  right: 0.9rem;
+  width: 24rem;
+  padding: 0.65rem;
+  z-index: 60;
+  animation: softFadeIn 0.16s ease-out;
+}
+.bag-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+.bag-slot-card {
+  position: relative;
+  background: #e5c390;
+  border: 0.2rem solid var(--wood-dark);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+.bag-slot-card:hover { background: #fff4d2; }
+
+/* ====== Ô CHỮ CÁI PIXEL & KHAY CHỮ XÁO TRỘN TRONG CHIẾN ĐẤU ====== */
+.word-slots-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: nowrap;
+}
+.word-letter-box {
+  width: 2.35rem;
+  height: 2.35rem;
+  background: #fff6df;
+  border: 0.18rem solid var(--wood-dark);
+  box-shadow: inset 0 -0.16rem 0 rgba(75,45,24,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.08s;
+}
+.word-letter-box.filled:hover { transform: translateY(-0.1rem); background: #ffe9b3; border-color: #c96d10; }
+.word-letter-box.empty { background: #d6b27c; }
+.word-letter-box.obscured { background: #3b234a; border-color: #a855f7; } /* Shadow Mage ẩn chữ vẫn giữ khung! */
+
+.scramble-tile-btn {
+  width: 2.15rem;
+  height: 2.15rem;
+  background: linear-gradient(180deg, #ffe99e, #f2b949);
+  border: 0.18rem solid var(--wood-dark);
+  box-shadow: inset 0 -0.16rem 0 rgba(120, 62, 12, 0.4), 0 0.15rem 0 rgba(44, 22, 8, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.08s, opacity 0.12s;
+}
+.scramble-tile-btn:hover:not(:disabled) { transform: translateY(-0.14rem); filter: brightness(1.08); }
+.scramble-tile-btn:active:not(:disabled) { transform: translateY(0.08rem); }
+.scramble-tile-btn.used {
+  opacity: 0.25;
+  filter: grayscale(0.8);
+  transform: scale(0.92);
+  cursor: default;
+}
+
+/* ====== 4 NÚT ĐÁP ÁN TRẮC NGHIỆM BẮT SÂU 100% PIXEL ====== */
+.pest-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+.pest-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  background: #fff4d4;
+  border: 0.2rem solid var(--wood-dark);
+  box-shadow: inset 0 -0.2rem 0 rgba(75, 45, 24, 0.22), 0 0.22rem 0 rgba(35, 18, 8, 0.4);
+  font-family: var(--font-pixel-title);
+  font-size: 0.86rem;
+  color: #2c1507;
+  text-align: left;
+  transition: transform 0.08s, background 0.1s;
+}
+.pest-choice-btn:hover { background: #ffe89e; transform: translateY(-0.1rem); }
+.pest-choice-btn:active { transform: translateY(0.1rem); }
+.pest-choice-btn.wrong { background: #f8b4b4; border-color: #b91c1c; opacity: 0.7; }
+.pest-choice-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  background: #48a842;
+  color: #fff;
+  border: 0.14rem solid var(--wood-dark);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+/* Huy hiệu Tier màu D -> SS */
+.tier-badge {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  font-family: var(--font-pixel-title);
+  font-size: 0.6rem;
+  color: #1c120a;
+  border: 0.12rem solid var(--wood-dark);
+}
+.tier-D     { background: var(--tier-D); }
+.tier-C     { background: var(--tier-C); }
+.tier-B     { background: var(--tier-B); color: #fff; }
+.tier-A     { background: var(--tier-A); color: #fff; }
+.tier-S     { background: var(--tier-S); }
+.tier-SPlus { background: var(--tier-SPlus); color: #fff; }
+.tier-SS    { background: var(--tier-SS); box-shadow: 0 0 0.4rem #facc15; }

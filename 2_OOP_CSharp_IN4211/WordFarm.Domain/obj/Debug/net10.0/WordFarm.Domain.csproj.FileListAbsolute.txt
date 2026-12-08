@@ -1,0 +1,13 @@
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\bin\Debug\net10.0\WordFarm.Domain.deps.json
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\bin\Debug\net10.0\WordFarm.Domain.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\bin\Debug\net10.0\WordFarm.Domain.pdb
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.GeneratedMSBuildEditorConfig.editorconfig
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.AssemblyInfoInputs.cache
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.AssemblyInfo.cs
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.csproj.CoreCompileInputs.cache
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.sourcelink.json
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\refint\WordFarm.Domain.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.Domain.pdb
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\ref\WordFarm.Domain.dll
+H:\HK1_2026-2027\University\KTHP_3subjects\Pixel2DST\2_OOP_CSharp_IN4211\WordFarm.Domain\obj\Debug\net10.0\WordFarm.3DFF20DC.Up2Date
